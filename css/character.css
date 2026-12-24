@@ -15,24 +15,8 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* фон — глубокий синий с лёгким светом сверху, как на референсе */
-/* Объёмный фон («глубокий синий, пронзающий, как 3D» — просьба 04.11):
-   свет из глубины по центру, тёмные края-виньетка, лёгкое свечение снизу.
-   Слой закреплён на экране, поэтому при прокрутке ощущается пространство, а не заливка */
-body { background: transparent; }   /* иначе заливка body закроет объёмный слой */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 55% at 50% 38%, rgba(36, 92, 255, 0.34), transparent 70%),
-    radial-gradient(40% 30% at 50% 42%, rgba(90, 170, 255, 0.16), transparent 70%),
-    radial-gradient(90% 40% at 50% 115%, rgba(30, 80, 230, 0.35), transparent 70%),
-    radial-gradient(140% 100% at 50% 50%, transparent 45%, rgba(1, 3, 14, 0.85) 100%),
-    linear-gradient(180deg, #040A2C 0%, #071444 50%, #030820 100%);
-}
+/* Ровный матовый тёмно-синий фон без светлого пятна по центру */
+body { background: var(--bg); }
 /* Кнопка формы — голубой периметр со свечением, фон синий, не чёрный (просьба 04.11) */
 .btn {
   background: #0A1A48;
