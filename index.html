@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/manrope-300-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 
@@ -35,8 +35,6 @@
         <!-- Вытянутые пропорции: верхняя и нижняя линии совпадают с краями текстовой колонки -->
         <svg viewBox="0 0 400 580" fill="none" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <!-- Свечение SVG-фильтром: CSS drop-shadow на SVG не работает в Safari (iPhone) -->
-            <!-- Стрела — световой разрез («как молния пробивает», референс заказчицы): ядро + широкое свечение -->
             <filter id="glow-vector" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="2" result="b1"/>
               <feGaussianBlur stdDeviation="9" result="b2"/>
@@ -46,6 +44,9 @@
               <feGaussianBlur stdDeviation="4" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
+            <clipPath id="hero-exit-clip">
+              <polygon points="-46,9 554,409 554,-100 -46,-100"/>
+            </clipPath>
           </defs>
           <g class="art-grid">
             <line x1="0" y1="290" x2="400" y2="290"/>
@@ -57,22 +58,28 @@
             <line x1="30" y1="285" x2="30" y2="295"/><line x1="60" y1="287" x2="60" y2="293"/>
             <line x1="340" y1="287" x2="340" y2="293"/><line x1="370" y1="285" x2="370" y2="295"/>
           </g>
-          <!-- Объёмный кристалл — возвращён вид 03.11 (до фронтального варианта); задние рёбра пунктиром -->
+          <g class="art-crystal">
+            <polyline class="back" points="65,270 245,235 335,270"/>
+            <line class="back" x1="245" y1="235" x2="200" y2="70"/>
+            <line class="back" x1="245" y1="235" x2="200" y2="510"/>
+          </g>
+          <g class="art-vector" filter="url(#glow-vector)">
+            <line class="halo" x1="12" y1="572" x2="380" y2="20"/>
+            <line x1="12" y1="572" x2="380" y2="20"/>
+          </g>
+          <polygon class="art-facets" points="200,70 335,270 200,510 65,270"/>
           <g class="art-crystal">
             <polygon points="200,70 335,270 200,510 65,270"/>
             <polyline points="65,270 165,315 335,270"/>
             <line x1="165" y1="315" x2="200" y2="70"/>
             <line x1="165" y1="315" x2="200" y2="510"/>
-            <polyline class="back" points="65,270 245,235 335,270"/>
-            <line class="back" x1="245" y1="235" x2="200" y2="70"/>
-            <line class="back" x1="245" y1="235" x2="200" y2="510"/>
           </g>
-          <!-- Стрела калибровки: от низа ромба насквозь через центр и за пределы фигуры -->
-          <g class="art-vector" filter="url(#glow-vector)">
+          <g class="art-vector" clip-path="url(#hero-exit-clip)" filter="url(#glow-vector)">
             <line class="halo" x1="12" y1="572" x2="380" y2="20"/>
             <line x1="12" y1="572" x2="380" y2="20"/>
             <polygon points="392,2 382.6,31.7 366.6,21.1"/>
           </g>
+          <circle class="art-breach" cx="254" cy="209" r="3" filter="url(#glow-node)"/>
         </svg>
       </figure>
     </div>

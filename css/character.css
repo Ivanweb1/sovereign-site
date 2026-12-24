@@ -101,7 +101,9 @@ body { background: var(--bg); }
   text-shadow: 0 0 18px rgba(64, 170, 255, 0.55), 0 0 60px rgba(64, 170, 255, 0.35);
 }
 
-/* 5. Сигнал: стрела главного экрана — чистый поток */
+/* 5. Сигнал: стрела главного экрана — чистый поток сквозь толщу кристалла */
+.art-facets { fill: rgba(5, 11, 46, 0.52); }
+.art-breach { fill: var(--white); }
 .art-vector line { stroke: var(--signal); }
 .art-vector .halo { stroke: #4AAEFF; }
 .art-vector polygon { fill: var(--signal); }
@@ -365,6 +367,20 @@ body.has-intro { overflow: hidden; }
 @keyframes intro-ring {
   0%   { opacity: 0.85; transform: scale(1); }
   100% { opacity: 0; transform: scale(17); }
+}
+
+/* Полупрозрачная толща ромба в интро поверх внутреннего участка молнии */
+.intro__facets polygon {
+  fill: rgba(5, 11, 46, 0.54);
+  stroke: none;
+  opacity: 0;
+  animation: intro-fade 0.6s ease 2.8s forwards;
+}
+/* Точка пробоя на выходе луча из передней грани */
+.intro__breach {
+  fill: var(--white);
+  opacity: 0;
+  animation: intro-tip 0.16s ease-out 3.52s forwards;
 }
 
 .intro__caption {

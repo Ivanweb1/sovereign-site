@@ -200,8 +200,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .art-grid line, .art-grid circle,
 .art-ticks line { stroke: var(--line); stroke-width: 1; }
-.art-crystal * { stroke: var(--text); stroke-width: 1; stroke-linejoin: miter; }
-.art-crystal .back { stroke: var(--muted); stroke-dasharray: 3 4; }
+.art-crystal * { stroke: var(--text); stroke-width: 1.25; stroke-linejoin: miter; }
+.art-crystal .back { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+/* Полупрозрачная толща кристалла поверх внутреннего участка стрелы — создаёт реальный 3D-проход сквозь ромб */
+.art-facets { fill: rgba(13, 13, 13, 0.56); stroke: none; }
+.art-breach { fill: var(--white); }
 /* Стрела — главный элемент: толще, со свечением (фильтр задан в самом SVG) */
 .art-vector line { stroke: var(--white); stroke-width: 2; stroke-linecap: square; }
 /* ореол под ядром — световой разрез */
