@@ -1,6 +1,6 @@
 // Вариант «с характером»: интро-экран (кристалл + пробой молнией) и подгонка крупных заголовков.
 (function () {
-  /* 1. Интро-экран (~5.6 сек): 2 сек тишины, на 3–4 сек фигура + молния, на 5–6 сек открывается сайт */
+  /* 1. Интро-экран (~7.6 сек): 2 сек тишины → на 3–4 сек кристалл + молния → +3 сек заземление → на 7–8 сек открывается сайт */
   const intro = document.getElementById("intro");
   if (intro) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,7 +16,7 @@
       intro.remove();
     } else {
       intro.addEventListener("click", finish, { once: true });
-      setTimeout(finish, 4900);
+      setTimeout(finish, 6900);
     }
   }
 

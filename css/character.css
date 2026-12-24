@@ -240,7 +240,7 @@ body.has-intro { overflow: hidden; }
   background: var(--bg);
   cursor: pointer;
   transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: intro-failsafe 0.75s ease 6.4s forwards;
+  animation: intro-failsafe 0.75s ease 8.5s forwards;
 }
 .intro.is-leaving {
   opacity: 0;
