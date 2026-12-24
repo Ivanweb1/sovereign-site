@@ -7,9 +7,9 @@
   function fitWords() {
     words.forEach((w) => {
       if (!w.parentElement.clientWidth) return;   // вкладка ещё не разложена — не сжимать слово в 0
-      w.style.fontSize = "100px";
+      w.style.fontSize = "20px";
       const k = w.parentElement.clientWidth / w.scrollWidth;
-      w.style.fontSize = Math.floor(100 * k * 0.995) + "px";
+      w.style.fontSize = Math.floor(20 * k * 0.995) + "px";
     });
   }
 

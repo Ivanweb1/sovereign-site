@@ -63,10 +63,19 @@ body::before {
   letter-spacing: 0.01em;
 }
 .h1 { font-size: clamp(38px, 5.6vw, 80px); line-height: 1.02; }
+.hero__sub {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 0 16px rgba(64, 170, 255, 0.25);
+}
 .h2 { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 1000px; }
 
 .overline, .block__index, .h3, .code, .gate__status, .btn,
-.field__label i, .status, .mega__note {
+.field__label i, .status, .mega__note, .outcomes__num {
   font-family: var(--mono);
 }
 .h3 { font-size: 13px; letter-spacing: 0.06em; font-weight: 700; }
@@ -196,3 +205,13 @@ body::before {
 /* Итог раздела «Физика» — три абзаца, как прислала заказчица (2-й и 3-й курсивом, как у неё) */
 .summary { display: grid; gap: 14px; }
 .summary em { font-style: italic; color: var(--text); }
+
+/* 2. Что получает основатель бизнеса — световой акцент номеров и текста */
+.outcomes__num {
+  color: var(--signal);
+  text-shadow: 0 0 12px var(--signal-glow);
+}
+.outcomes__text {
+  color: var(--white);
+  text-shadow: 0 0 22px rgba(64, 170, 255, 0.22);
+}

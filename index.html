@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Space Grotesk не поддерживает кириллицу, поэтому взят Manrope (моя замена) -->
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
@@ -20,9 +20,10 @@
     <div class="hero__grid">
       <div class="hero__text">
         <p class="overline">СТАНЦИЯ СВЕРХПРОВОДИМОСТИ // ЭТАЛОННАЯ ЧАСТОТА</p>
-        <h1 class="h1">Инженерия пропускной способности бизнес систем с&nbsp;высоким напряжением.</h1>
+        <h1 class="h1">Ваш профицитный бизнес</h1>
+        <p class="hero__sub">Инженерия пропускной способности бизнес систем с&nbsp;высоким напряжением.</p>
         <div class="manifest">
-          <p>Калибровка бизнес-архитектур.<br>Выявление явных и&nbsp;скрытых сопротивлений системы, тормозящих генерацию Абсолютного профицита.</p>
+          <p class="manifest__lead">Сканирование бизнес систем</p>
           <p>Тотальная проводимость бизнес системы на&nbsp;всех уровнях&nbsp;- неизбежный элемент, восстанавливающий целостность и&nbsp;устойчивость всей системы.</p>
         </div>
       </div>
@@ -76,132 +77,58 @@
     <p class="status"><span class="status__lamp" aria-hidden="true"></span>Вход в&nbsp;контур&nbsp;— Собственники бизнеса, Бенефициары.</p>
   </section>
 
-  <!-- 2. ФИЗИКА ПРОВОДИМОСТИ СИСТЕМЫ -->
+  <!-- 2. ЧТО ПОЛУЧАЕТ ОСНОВАТЕЛЬ БИЗНЕСА -->
   <section class="block" id="physics">
-    <h2 class="h2">Восстановление сквозной проводимости и&nbsp;архитектуры бизнеса.</h2>
-    <p class="lead">Линейный бизнес ищет причины потери масштаба в&nbsp;«маркетинге» или&nbsp;«сотрудниках». Это&nbsp;фасадная галлюцинация.<br>Реальная потеря потенциала происходит по&nbsp;ключевым и&nbsp;фундаментальным причинам:</p>
+    <h2 class="h2">Что получает основатель бизнеса</h2>
 
-    <div class="cells cells--3">
-      <!-- Схемы каналов — моя графика по описанию из концепции -->
-      <article class="cell">
-        <svg class="scheme" viewBox="0 0 240 120" fill="none" aria-hidden="true">
-          <line class="wall" x1="0" y1="20" x2="240" y2="20" stroke-dasharray="14 8"/>
-          <line class="wall" x1="0" y1="100" x2="240" y2="100" stroke-dasharray="14 8"/>
-          <!-- Линии отходят от самого луча по его длине и идут только вперёд; луч дальше слабеет -->
-          <line class="flow flow--strong" x1="10" y1="60" x2="124" y2="60"/>
-          <line class="ray-tail" x1="124" y1="60" x2="206" y2="60"/>
-          <g class="branches">
-            <path d="M30 60 Q123.6 58.7 238 44" opacity="0.42"/>
-            <path d="M38 60 Q128.0 61.3 238 76" opacity="0.74"/>
-            <path d="M46 60 Q132.4 57.6 238 30" opacity="0.61"/>
-            <path d="M54 60 Q135.9 62.5 236 91" opacity="0.48" stroke-dasharray="4 4"/>
-            <path d="M62 60 Q138.5 56.4 232 15" opacity="0.80"/>
-            <path d="M70 60 Q140.2 63.7 226 106" opacity="0.67"/>
-            <path d="M78 60 Q139.2 55.5 214 4" opacity="0.55"/>
-            <path d="M86 60 Q140.0 64.6 206 117" opacity="0.42" stroke-dasharray="4 4"/>
-            <path d="M94 60 Q138.1 55.0 192 -2" opacity="0.74"/>
-            <path d="M102 60 Q138.9 65.0 184 122" opacity="0.61"/>
-            <path d="M110 60 Q137.0 54.9 170 -4" opacity="0.48"/>
-            <path d="M118 60 Q138.7 65.1 164 124" opacity="0.80" stroke-dasharray="4 4"/>
-          </g>
-        </svg>
-        <h3 class="h3">ДИССИПАЦИЯ (Размытие контура)</h3>
-        <p>Бесконтрольное рассеивание капитала, времени и&nbsp;внимания возникает из-за отсутствия четкой архитектуры идентичности и&nbsp;системной дисциплины.</p>
-      </article>
-
-      <article class="cell">
-        <svg class="scheme" viewBox="0 0 240 120" fill="none" aria-hidden="true">
-          <line class="wall" x1="0" y1="20" x2="90" y2="20"/>
-          <line class="wall" x1="90" y1="20" x2="105" y2="54"/>
-          <line class="wall" x1="105" y1="54" x2="240" y2="54"/>
-          <line class="wall" x1="0" y1="100" x2="90" y2="100"/>
-          <line class="wall" x1="90" y1="100" x2="105" y2="66"/>
-          <line class="wall" x1="105" y1="66" x2="240" y2="66"/>
-          <g class="mesh">
-            <line x1="105" y1="57" x2="240" y2="57"/><line x1="105" y1="60" x2="240" y2="60"/><line x1="105" y1="63" x2="240" y2="63"/>
-          </g>
-          <g class="mesh"><line x1="108" y1="54" x2="108" y2="66"/><line x1="114" y1="54" x2="114" y2="66"/><line x1="120" y1="54" x2="120" y2="66"/><line x1="126" y1="54" x2="126" y2="66"/><line x1="132" y1="54" x2="132" y2="66"/><line x1="138" y1="54" x2="138" y2="66"/><line x1="144" y1="54" x2="144" y2="66"/><line x1="150" y1="54" x2="150" y2="66"/><line x1="156" y1="54" x2="156" y2="66"/><line x1="162" y1="54" x2="162" y2="66"/><line x1="168" y1="54" x2="168" y2="66"/><line x1="174" y1="54" x2="174" y2="66"/><line x1="180" y1="54" x2="180" y2="66"/><line x1="186" y1="54" x2="186" y2="66"/><line x1="192" y1="54" x2="192" y2="66"/><line x1="198" y1="54" x2="198" y2="66"/><line x1="204" y1="54" x2="204" y2="66"/><line x1="210" y1="54" x2="210" y2="66"/><line x1="216" y1="54" x2="216" y2="66"/><line x1="222" y1="54" x2="222" y2="66"/><line x1="228" y1="54" x2="228" y2="66"/><line x1="234" y1="54" x2="234" y2="66"/><line x1="240" y1="54" x2="240" y2="66"/></g>
-          <line class="flow flow--strong" x1="10" y1="60" x2="88" y2="60"/>
-          <polyline class="flow flow--strong" points="80,52 88,60 80,68"/>
-        </svg>
-        <h3 class="h3">ГИПЕР-СЖАТИЕ (Блокировка проводимости)</h3>
-        <p>Контроль и&nbsp;жесткие регламенты. Система защищает свои инструкции, но&nbsp;физически отталкивает входящие финансовые транзакции и&nbsp;профицитных клиентов.</p>
-      </article>
-
-      <article class="cell">
-        <!-- По референсу заказчицы (радар): поле с сеткой, из документа-«кода» выходят векторы,
-             каждый своим отдельным маршрутом; метки V·01–03 — мои -->
-        <svg class="scheme scheme--radar" viewBox="0 0 240 120" fill="none" aria-hidden="true">
-          <defs>
-            <clipPath id="radar-clip"><rect x="0" y="0" width="240" height="120"/></clipPath>
-            <!-- «молния пробивает»: тонкое ядро + широкое мягкое свечение -->
-            <filter id="cut-impulse" x="-10%" y="-400%" width="120%" height="900%">
-              <feGaussianBlur stdDeviation="1.2" result="b1"/>
-              <feGaussianBlur stdDeviation="4.5" result="b2"/>
-              <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <g class="radar-grid"><line x1="20" y1="4" x2="20" y2="116"/><line x1="40" y1="4" x2="40" y2="116"/><line x1="60" y1="4" x2="60" y2="116"/><line x1="80" y1="4" x2="80" y2="116"/><line x1="100" y1="4" x2="100" y2="116"/><line x1="120" y1="4" x2="120" y2="116"/><line x1="140" y1="4" x2="140" y2="116"/><line x1="160" y1="4" x2="160" y2="116"/><line x1="180" y1="4" x2="180" y2="116"/><line x1="200" y1="4" x2="200" y2="116"/><line x1="220" y1="4" x2="220" y2="116"/><line x1="0" y1="20" x2="240" y2="20"/><line x1="0" y1="40" x2="240" y2="40"/><line x1="0" y1="80" x2="240" y2="80"/><line x1="0" y1="100" x2="240" y2="100"/></g>
-          <g class="radar-rings" clip-path="url(#radar-clip)">
-            <circle cx="22" cy="60" r="36"/><circle cx="22" cy="60" r="70"/><circle cx="22" cy="60" r="104"/><circle cx="22" cy="60" r="138"/>
-          </g>
-          <!-- «Код» основания: документ, из которого выходят векторы -->
-          <rect class="doc" x="8" y="40" width="28" height="40"/>
-          <g class="doc-lines"><line x1="14" y1="50" x2="30" y2="50"/><line x1="14" y1="57" x2="30" y2="57"/><line x1="14" y1="64" x2="26" y2="64"/></g>
-          <g class="routes">
-            <polyline points="36,50 62,50 86,26 194,26"/>
-            <polyline points="36,70 62,70 86,94 182,94"/>
-          </g>
-          <g class="route-nodes">
-            <rect x="60.5" y="48.5" width="3" height="3"/><rect x="84.5" y="24.5" width="3" height="3"/>
-            <rect x="60.5" y="68.5" width="3" height="3"/><rect x="84.5" y="92.5" width="3" height="3"/>
-          </g>
-          <g class="route-ends"><circle cx="196" cy="26" r="2"/><circle cx="184" cy="94" r="2"/></g>
-          <g class="cut" filter="url(#cut-impulse)">
-            <line x1="36" y1="60" x2="222" y2="60"/>
-            <polygon points="231,60 220,54.5 220,65.5"/>
-          </g>
-          <g class="radar-label">
-            <text x="202" y="28">V·02</text>
-            <text x="190" y="96">V·03</text>
-            <text x="200" y="51">V·01</text>
-          </g>
-        </svg>
-        <h3 class="h3">ИМПУЛЬС В&nbsp;ВЕКТОР (материализация бизнеса)</h3>
-        <p>Документы основания это&nbsp;не&nbsp;формальность, а&nbsp;зафиксированный на&nbsp;бумаге КОД, который задает вектор течения всей энергии системы, а&nbsp;бизнес с&nbsp;точность до&nbsp;миллиметра исполняет этот сценарий.</p>
-      </article>
-    </div>
-
-    <p class="summary">Внутренняя отчётность не&nbsp;покажет вам реальную картину вашего бизнеса и&nbsp;что&nbsp;за&nbsp;её пределами.<br>Калибровка проявляет истинность и&nbsp;то, что&nbsp;система оттолкнула на&nbsp;входе.</p>
+    <ol class="outcomes">
+      <li class="outcomes__item">
+        <span class="outcomes__num">01</span>
+        <span class="outcomes__text">Раскопка и&nbsp;очистка сути бизнеса</span>
+      </li>
+      <li class="outcomes__item">
+        <span class="outcomes__num">02</span>
+        <span class="outcomes__text">Чёткая картина бизнеса и&nbsp;бизнес-процессов</span>
+      </li>
+      <li class="outcomes__item">
+        <span class="outcomes__num">03</span>
+        <span class="outcomes__text">Высвобождение ресурсов из-под явных и&nbsp;скрытых заложников</span>
+      </li>
+      <li class="outcomes__item">
+        <span class="outcomes__num">04</span>
+        <span class="outcomes__text">Видение дальнейших векторов деятельности</span>
+      </li>
+      <li class="outcomes__item">
+        <span class="outcomes__num">05</span>
+        <span class="outcomes__text">Инсайты новых горизонтов</span>
+      </li>
+    </ol>
   </section>
 
   <!-- 3. РЕЕСТР ПРОТОКОЛОВ -->
   <section class="block" id="registry">
-    <h2 class="h2">Номенклатура калибровочных протоколов</h2>
+    <h2 class="h2">Номенклатура протоколов</h2>
     <p class="fixed">Параметры входа и&nbsp;стоимость фиксированы</p>
 
     <div class="spec">
-      <article class="spec__row">
-        <div class="spec__code"><span class="code">EXPRESS-CAPACITY</span> <span class="sep">|</span> <span class="name">Аудит пропускных сечений</span></div>
-        <div class="spec__body">
-          <p>Диагностика операционного контура бизнес системы. Выявление зон диссипации и&nbsp;гипер-сжатия, блокирующих пропускную способность бизнес системы и&nbsp;профицитный поток Первого Лица.</p>
-        </div>
+      <article class="spec__row spec__row--no-body">
+        <div class="spec__code"><span class="code">EXPRESS-CAPACITY</span> <span class="sep">|</span> <span class="name">Пропускная способность</span></div>
         <ul class="spec__prices">
           <li><span>Локальная точка</span><b>350&nbsp;000&nbsp;₽</b></li>
           <li><span>Флагманский контур</span><b>500&nbsp;000&nbsp;₽</b></li>
           <li><span>Сквозная система</span><b>750&nbsp;000&nbsp;₽</b></li>
           <li class="spec__station">
-            <span class="spec__station-name">Самодостаточная Квантовая Станция калибровки</span>
-            <p>Калибровка мышления, увидеть физику Капитала, понять природу Энтропии, выжечь иллюзии. Повысить емкость, плотность, ампераж, восстановить Суверенитет. Обладая необходимой емкостью Заводской Конфигурации и&nbsp;естественной склонностью к&nbsp;системной сборке возможность для&nbsp;самостоятельной перестройки тотальной проводимости контура.</p>
+            <span class="spec__station-name">Самодостаточная Квантовая Станция перестройки бизнес системы с&nbsp;вектором на&nbsp;профицит</span>
+            <p>Обладая необходимой емкостью Заводской Конфигурации и&nbsp;естественной склонностью к&nbsp;системной сборке возможность для&nbsp;самостоятельной перестройки бизнеса.</p>
             <div class="spec__station-price"><span>Доступ в&nbsp;Закрытый канал на&nbsp;30 дней</span><b>450&nbsp;000&nbsp;₽</b></div>
           </li>
         </ul>
       </article>
 
       <article class="spec__row">
-        <div class="spec__code"><span class="code">SOVEREIGN VECTOR</span> <span class="sep">|</span> <span class="name">Калибровка емкости Первого Лица</span></div>
+        <div class="spec__code"><span class="code">SOVEREIGN VECTOR</span> <span class="sep">|</span> <span class="name">Суверенный вектор</span></div>
         <div class="spec__body">
-          <p>Калибровка биосистемы и&nbsp;волевого вектора Лидера. Выявление точек бессознательного пережатия системы.</p>
+          <p>Выявление точек бессознательного влияния на&nbsp;системные процессы</p>
         </div>
         <ul class="spec__prices">
           <li><span>Инвестиция в&nbsp;проводимость</span><b>750&nbsp;000&nbsp;₽</b></li>
@@ -209,10 +136,10 @@
       </article>
 
       <article class="spec__row">
-        <div class="spec__code"><span class="code">INTEGRAL POWER</span> <span class="sep">|</span> <span class="name">Интегральная калибровочная станция</span></div>
+        <div class="spec__code"><span class="code">INTEGRAL POWER</span> <span class="sep">|</span> <span class="name">Интегральная станция пропускной способности</span></div>
         <div class="spec__body">
-          <p>Сквозная калибровка: Первое Лицо + Архитектура Бизнес системы.</p>
-          <p>Настройка зоны сцепления: ювелирная подгонка пропускной способности бизнеса под&nbsp;ампераж и&nbsp;скорость Воли Бенефициара.</p>
+          <p>Сквозная настройка: Первое Лицо + Бизнес система.</p>
+          <p>Подгонка пропускной способности бизнеса под&nbsp;ампераж и&nbsp;скорость Воли основателя.</p>
         </div>
         <ul class="spec__prices">
           <li><span>Инвестиция в&nbsp;пропускную способность</span><b>1&nbsp;650&nbsp;000&nbsp;₽</b></li>
@@ -224,19 +151,16 @@
   <!-- 4. ФИЛЬТР ВХОДА -->
   <section class="block" id="filter">
     <h2 class="h2">Протокол допуска в&nbsp;контур</h2>
-    <!-- Блок «Отказ в доступе» не добавлен: его нет в текстах (открытый вопрос в BRIEF.md) -->
     <div class="gate">
-      <p class="gate__status"><span class="status__lamp" aria-hidden="true"></span>ДОПУСК РАЗРЕШЕН</p>
       <ul class="gate__list">
-        <li>Собственники, Бенефициары и&nbsp;Первые Лица с&nbsp;масштабом бизнеса, требующим чистой пропускной способности.</li>
-        <li>Лидеры, готовые к&nbsp;объективному картированию своего контура без&nbsp;фасадной ретуши и&nbsp;попыток «защитить привычные иллюзии».</li>
+        <li>Собственники, Бенефициары и&nbsp;Первые Лица, требующие чистой пропускной способности.</li>
       </ul>
     </div>
   </section>
 
   <!-- 5. ПОРТАЛ ВХОДА -->
   <section class="block" id="portal">
-    <h2 class="h2">Инициация калибровки</h2>
+    <h2 class="h2">Инициация к&nbsp;проводимости</h2>
     <p class="lead">Прямой контакт без&nbsp;посредников.</p>
 
     <!-- Обработчик формы не подключён: адреса отправки в материалах нет -->
@@ -254,25 +178,29 @@
         <textarea name="resistance" rows="3" required></textarea>
       </label>
       <label class="field">
-        <span class="field__label"><i>04</i>Выбранный протокол калибровки из&nbsp;Реестра</span>
+        <span class="field__label"><i>04</i>Выбранный протокол из&nbsp;Реестра</span>
         <select name="protocol" required>
           <option value="" selected disabled>—</option>
-          <optgroup label="EXPRESS-CAPACITY | Аудит пропускных сечений">
+          <optgroup label="EXPRESS-CAPACITY | Пропускная способность">
             <option>Локальная точка: 350&nbsp;000&nbsp;₽</option>
             <option>Флагманский контур: 500&nbsp;000&nbsp;₽</option>
             <option>Сквозная система: 750&nbsp;000&nbsp;₽</option>
-            <option>Самодостаточная Квантовая Станция калибровки: 450&nbsp;000&nbsp;₽</option>
+            <option>Самодостаточная Квантовая Станция перестройки бизнес системы с вектором на профицит: 450&nbsp;000&nbsp;₽</option>
           </optgroup>
-          <option>SOVEREIGN VECTOR | Калибровка емкости Первого Лица: 750&nbsp;000&nbsp;₽</option>
-          <option>INTEGRAL POWER | Интегральная калибровочная станция: 1&nbsp;650&nbsp;000&nbsp;₽</option>
+          <option>SOVEREIGN VECTOR | Суверенный вектор: 750&nbsp;000&nbsp;₽</option>
+          <option>INTEGRAL POWER | Интегральная станция пропускной способности: 1&nbsp;650&nbsp;000&nbsp;₽</option>
         </select>
       </label>
-      <button class="btn" type="submit">ИНИЦИИРОВАТЬ КАЛИБРОВКУ</button>
+      <label class="field">
+        <span class="field__label"><i>05</i>Комментарий</span>
+        <textarea name="comment" rows="3"></textarea>
+      </label>
+      <button class="btn" type="submit">ИНИЦИИРОВАТЬ ПРОВОДИМОСТЬ</button>
     </form>
   </section>
 
 </main>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

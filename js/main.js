@@ -162,7 +162,7 @@ form.addEventListener('submit', (event) => {
 
   form.querySelectorAll('.field').forEach((field) => {
     const control = field.querySelector('input, textarea, select');
-    const ok = control.value.trim() !== '';
+    const ok = !control.required || control.value.trim() !== '';
     field.classList.toggle('is-invalid', !ok);
     if (!ok && !firstInvalid) firstInvalid = proxies.get(control) || control;
   });
