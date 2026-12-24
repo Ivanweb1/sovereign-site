@@ -15,7 +15,7 @@ function buildDropdown(select) {
   btn.setAttribute('aria-haspopup', 'listbox');
   btn.setAttribute('aria-expanded', 'false');
   const placeholder = select.options[0] ? select.options[0].text : '';
-  btn.textContent = placeholder;
+  btn.textContent = placeholder || '\u00A0';
 
   const list = document.createElement('ul');
   list.className = 'dd__list';

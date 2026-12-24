@@ -354,18 +354,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .gate__list { display: grid; gap: 18px; }
-.gate__list li {
-  position: relative;
-  padding-left: 32px;
-}
-.gate__list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 16px;
-  border-top: 1px solid var(--text);
-}
+.gate__list li { position: relative; }
 
 /* 5. Терминал формы */
 .terminal {
@@ -423,6 +412,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .dd__btn {
   display: block;
   width: 100%;
+  min-height: 51px;
   padding: 12px 36px 12px 14px;
   border: 0;
   border-radius: 0;
