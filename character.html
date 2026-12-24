@@ -28,8 +28,8 @@
   <link rel="preload" href="fonts/manrope-300-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=15">
-  <link rel="stylesheet" href="css/character.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/character.css?v=19">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,47 +69,34 @@
           <feGaussianBlur stdDeviation="8" result="b"/>
           <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
-        <!-- Плоскость выхода луча из передней правой грани ромба в точке (254, 209) -->
-        <clipPath id="intro-exit-clip">
-          <polygon points="-46,9 554,409 554,-100 -46,-100"/>
-        </clipPath>
       </defs>
       <g class="intro__grid">
         <line x1="200" y1="20" x2="200" y2="560"/>
         <line x1="0" y1="290" x2="400" y2="290"/>
         <circle cx="200" cy="290" r="180"/>
       </g>
-      <!-- 1. Задние рёбра кристалла (стрела проходит ПЕРЕД ними — внутри объёма) -->
+      <!-- 1. Задние рёбра кристалла (стрела проходит ПЕРЕД ними — внутри ромба) -->
       <g class="intro__crystal">
         <polyline class="edge back" points="65,270 245,235 335,270" pathLength="100"/>
         <line class="edge back" x1="245" y1="235" x2="200" y2="70" pathLength="100"/>
         <line class="edge back" x1="245" y1="235" x2="200" y2="510" pathLength="100"/>
       </g>
-      <!-- 2. Внутренняя часть молнии: входит снизу за контуром и проходит СКВОЗЬ ромб -->
-      <g class="intro__bolt intro__bolt--inner" filter="url(#intro-glow)">
+      <!-- 2. Единая цельная молния без потери цвета и без точек — сквозная проводимость -->
+      <g class="intro__bolt" filter="url(#intro-glow)">
         <line class="intro__bolt-halo" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
         <line class="intro__bolt-core" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
+        <polygon class="intro__bolt-tip" points="392,2 382.6,31.7 366.6,21.1"/>
       </g>
-      <!-- 3. Полупрозрачные передние грани и передние рёбра кристалла — НАД внутренним лучом -->
-      <g class="intro__facets">
-        <polygon points="200,70 335,270 200,510 65,270"/>
-      </g>
+      <!-- Ударная волна и вспышка в центре пробоя -->
+      <circle class="intro__ring" cx="200" cy="290" r="10"/>
+      <circle class="intro__spark" cx="200" cy="290" r="5" filter="url(#intro-flash)"/>
+      <!-- 3. Все передние грани и контур ромба остаются незатронутыми поверх стрелы -->
       <g class="intro__crystal intro__crystal--front">
         <polygon class="edge" points="200,70 335,270 200,510 65,270" pathLength="100"/>
         <polyline class="edge" points="65,270 165,315 335,270" pathLength="100"/>
         <line class="edge" x1="165" y1="315" x2="200" y2="70" pathLength="100"/>
         <line class="edge" x1="165" y1="315" x2="200" y2="510" pathLength="100"/>
       </g>
-      <!-- Ударная волна и вспышка в центре пробоя -->
-      <circle class="intro__ring" cx="200" cy="290" r="10"/>
-      <circle class="intro__spark" cx="200" cy="290" r="5" filter="url(#intro-flash)"/>
-      <!-- 4. Выход луча наружу сквозь переднюю грань в точке (254, 209) -->
-      <g class="intro__bolt intro__bolt--outer" clip-path="url(#intro-exit-clip)" filter="url(#intro-glow)">
-        <line class="intro__bolt-halo" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
-        <line class="intro__bolt-core" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
-        <polygon class="intro__bolt-tip" points="392,2 382.6,31.7 366.6,21.1"/>
-      </g>
-      <circle class="intro__breach" cx="254" cy="209" r="3.2" filter="url(#intro-flash)"/>
     </svg>
     <p class="intro__caption">СТАНЦИЯ СВЕРХПРОВОДИМОСТИ // ЭТАЛОННАЯ ЧАСТОТА</p>
   </div>
@@ -136,19 +123,12 @@
         <svg viewBox="0 0 400 580" fill="none" preserveAspectRatio="xMidYMid meet">
           <defs>
             <!-- Свечение SVG-фильтром: CSS drop-shadow на SVG не работает в Safari (iPhone) -->
-            <!-- Стрела — световой разрез: ядро + широкое свечение (как в основной версии) -->
+            <!-- Стрела — световой разрез: ядро + широкое свечение (единый цвет без затухания) -->
             <filter id="glow-vector" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="2" result="b1"/>
               <feGaussianBlur stdDeviation="9" result="b2"/>
               <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
-            <filter id="glow-breach" x="-200%" y="-200%" width="500%" height="500%">
-              <feGaussianBlur stdDeviation="4" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <clipPath id="hero-exit-clip">
-              <polygon points="-46,9 554,409 554,-100 -46,-100"/>
-            </clipPath>
           </defs>
           <g class="art-grid">
             <line x1="0" y1="290" x2="400" y2="290"/>
@@ -160,32 +140,25 @@
             <line x1="30" y1="285" x2="30" y2="295"/><line x1="60" y1="287" x2="60" y2="293"/>
             <line x1="340" y1="287" x2="340" y2="293"/><line x1="370" y1="285" x2="370" y2="295"/>
           </g>
-          <!-- 1. Задние рёбра кристалла (пунктир) -->
+          <!-- 1. Задние пунктирные рёбра (стрела проходит перед ними — внутри ромба) -->
           <g class="art-crystal">
             <polyline class="back" points="65,270 245,235 335,270"/>
             <line class="back" x1="245" y1="235" x2="200" y2="70"/>
             <line class="back" x1="245" y1="235" x2="200" y2="510"/>
           </g>
-          <!-- 2. Стрела входит снизу за грань и идёт СКВОЗЬ кристалл -->
+          <!-- 2. Единая сквозная стрела без потери яркости и без точек -->
           <g class="art-vector" filter="url(#glow-vector)">
             <line class="halo" x1="12" y1="572" x2="380" y2="20"/>
             <line x1="12" y1="572" x2="380" y2="20"/>
+            <polygon points="392,2 382.6,31.7 366.6,21.1"/>
           </g>
-          <!-- 3. Полупрозрачное тело и передние рёбра кристалла ПОВЕРХ внутреннего луча -->
-          <polygon class="art-facets" points="200,70 335,270 200,510 65,270"/>
-          <g class="art-crystal">
+          <!-- 3. Все передние стороны ромба остаются незатронутыми поверх стрелы -->
+          <g class="art-crystal art-crystal--front">
             <polygon points="200,70 335,270 200,510 65,270"/>
             <polyline points="65,270 165,315 335,270"/>
             <line x1="165" y1="315" x2="200" y2="70"/>
             <line x1="165" y1="315" x2="200" y2="510"/>
           </g>
-          <!-- 4. Выход стрелы наружу сквозь переднюю грань в точке (254, 209) -->
-          <g class="art-vector" clip-path="url(#hero-exit-clip)" filter="url(#glow-vector)">
-            <line class="halo" x1="12" y1="572" x2="380" y2="20"/>
-            <line x1="12" y1="572" x2="380" y2="20"/>
-            <polygon points="392,2 382.6,31.7 366.6,21.1"/>
-          </g>
-          <circle class="art-breach" cx="254" cy="209" r="3" filter="url(#glow-breach)"/>
         </svg>
       </figure>
     </div>
@@ -330,9 +303,9 @@
     </form>
   </section>
 
-  <!-- 6. СОЦ СЕТИ -->
+  <!-- 6. МЕДИА -->
   <footer class="block channels" id="channels">
-    <div class="block__index"><span>06</span><span>Соц сети</span></div>
+    <div class="block__index"><span>06</span><span>Медиа</span></div>
     <h2 class="h2">Ресурсы и&nbsp;прямые контакты</h2>
     <ul class="channels__list">
       <li>
