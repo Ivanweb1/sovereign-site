@@ -659,12 +659,23 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 20px 0;
   font-size: 14px;
   color: var(--muted);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 .channels__arrow {
-  padding: 20px 12px 20px 0;
-  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  border: 1px solid var(--line);
   color: var(--muted);
+  flex: none;
+}
+.channels__arrow svg {
+  width: 14px;
+  height: 14px;
+  display: block;
 }
 .channels__link:hover,
 .channels__link:focus-visible {
@@ -677,6 +688,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .channels__link:hover .channels__arrow,
 .channels__link:focus-visible .channels__arrow {
   color: var(--white);
+}
+.channels__link:hover .channels__arrow,
+.channels__link:focus-visible .channels__arrow {
+  border-color: var(--white);
 }
 
 /* Юридическая строка подвала (152-ФЗ) */
@@ -771,24 +786,37 @@ ul { margin: 0; padding: 0; list-style: none; }
   .spec__row { grid-template-columns: 1fr; }
   .spec__row--no-body .spec__prices { grid-column: auto; }
   .spec__row > * + * { border-left: 0; border-top: 1px solid var(--line); }
-  .channels__link { grid-template-columns: 56px 1fr auto; }
+  .channels__link { grid-template-columns: 56px 1fr auto; align-items: stretch; }
+  .channels__num { display: flex; align-items: center; }
   .channels__handle { grid-column: 2 / 3; padding: 0 0 18px 24px; border-left: 1px solid var(--line); }
   .channels__name { padding-bottom: 4px; }
-  .channels__arrow { grid-column: 3 / 4; grid-row: 1 / 3; }
+  .channels__arrow { grid-column: 3 / 4; grid-row: 1 / 3; align-self: center; }
 }
 
 @media (max-width: 600px) {
   .block__index { gap: 12px; }
   .cell { padding: 24px 16px; }
-  .outcomes__item { grid-template-columns: 48px 1fr; }
+  .outcomes__item { grid-template-columns: 44px 1fr; }
   .outcomes__num { padding: 18px 0; font-size: 12px; }
   .outcomes__text { padding: 18px 0 18px 16px; font-size: 17px; }
-  .channels__link { grid-template-columns: 44px 1fr auto; gap: 0 12px; }
+  .channels__link { grid-template-columns: 40px 1fr auto; gap: 0 12px; }
   .channels__num { padding: 16px 0; font-size: 12px; }
   .channels__name { padding: 16px 0 4px 14px; }
-  .channels__handle { padding: 0 0 16px 14px; font-size: 13px; }
-  .channels__arrow { padding-right: 4px; }
+  .channels__handle { padding: 0 0 16px 14px; font-size: 12.5px; }
+  .channels__arrow { width: 30px; height: 30px; margin-right: 0; }
   .spec__row > * { padding: 24px 16px; }
   .btn { letter-spacing: 0.12em; font-size: 13px; }
   .status { display: flex; }
+}
+
+@media (max-width: 400px) {
+  .hero__art { max-width: min(240px, 76vw); }
+  .outcomes__item { grid-template-columns: 34px 1fr; }
+  .outcomes__text { padding-left: 12px; font-size: 16px; }
+  .channels__link { grid-template-columns: 32px 1fr auto; gap: 0 10px; }
+  .channels__name { padding-left: 12px; gap: 6px; }
+  .channels__handle { padding-left: 12px; font-size: 11.5px; }
+  .channels__arrow { width: 28px; height: 28px; }
+  .channels__arrow svg { width: 12px; height: 12px; }
+  .btn { padding: 18px 14px; font-size: 12px; letter-spacing: 0.1em; }
 }

@@ -1,6 +1,6 @@
 // Вариант «с характером»: интро-экран (кристалл + пробой молнией) и подгонка крупных заголовков.
 (function () {
-  /* 1. Интро-экран (~1.9 сек): пропуск по клику, автоматическое раскрытие сайта */
+  /* 1. Интро-экран (~5.6 сек): 2 сек тишины, на 3–4 сек фигура + молния, на 5–6 сек открывается сайт */
   const intro = document.getElementById("intro");
   if (intro) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,14 +9,14 @@
       intro.dataset.done = "1";
       intro.classList.add("is-leaving");
       document.body.classList.remove("has-intro");
-      setTimeout(() => intro.remove(), 480);
+      setTimeout(() => intro.remove(), 780);
     };
     if (reduced) {
       document.body.classList.remove("has-intro");
       intro.remove();
     } else {
       intro.addEventListener("click", finish, { once: true });
-      setTimeout(finish, 1600);
+      setTimeout(finish, 4900);
     }
   }
 
