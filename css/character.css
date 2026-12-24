@@ -253,15 +253,19 @@ body.has-intro { overflow: hidden; }
 .intro__stage {
   display: grid;
   justify-items: center;
-  gap: 24px;
-  padding: 24px;
+  align-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: clamp(16px, 3vw, 32px);
 }
 .intro__svg {
-  width: min(64vw, 270px);
+  /* Монолитная фигура на весь экран (просьба заказчицы: «как монолит, как кирпич встать и постоять») */
+  width: min(92vw, 56vh, 520px);
+  max-height: 78vh;
   height: auto;
   overflow: visible;
 }
-.intro__svg * { vector-effect: non-scaling-stroke; }
 
 /* 1. После 2 сек тишины мягко проявляется сетка и круг */
 .intro__grid line,
@@ -273,21 +277,21 @@ body.has-intro { overflow: hidden; }
 }
 @keyframes intro-fade { to { opacity: 1; } }
 
-/* 2. На 3-й секунде прочерчиваются рёбра кристалла */
+/* 2. На 3-й секунде тяжело и монументально прочерчиваются грани кристалла */
 .intro__crystal .edge {
   stroke: var(--text);
-  stroke-width: 1.1;
+  stroke-width: 1.5;
   stroke-linejoin: miter;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   animation:
-    intro-draw 1.25s cubic-bezier(0.22, 1, 0.36, 1) 2.15s forwards,
-    intro-charge 0.6s ease-out 3.55s forwards;
+    intro-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 2.1s forwards,
+    intro-charge 0.6s ease-out 3.45s forwards;
 }
 .intro__crystal .back {
   stroke: var(--muted);
-  stroke-width: 0.9;
-  opacity: 0.6;
+  stroke-width: 1.1;
+  opacity: 0.65;
 }
 @keyframes intro-draw {
   to { stroke-dashoffset: 0; }
@@ -298,7 +302,7 @@ body.has-intro { overflow: hidden; }
   100% { stroke: var(--white); }
 }
 
-/* 3. На 4-й секунде молния-вектор пронзает кристалл насквозь */
+/* 3. На 4-й секунде молния-вектор мощно пронзает монолит насквозь, затем фигура стоит и заземляется */
 .intro__bolt-core,
 .intro__bolt-halo {
   stroke-dasharray: 100;
@@ -307,20 +311,20 @@ body.has-intro { overflow: hidden; }
 }
 .intro__bolt-core {
   stroke: var(--white);
-  stroke-width: 2.2;
+  stroke-width: 3;
   stroke-linecap: square;
-  animation: intro-strike 0.48s cubic-bezier(0.16, 1, 0.3, 1) 3.35s forwards;
+  animation: intro-strike 0.42s cubic-bezier(0.16, 1, 0.3, 1) 3.25s forwards;
 }
 .intro__bolt-halo {
   stroke: #4AAEFF;
-  stroke-width: 11;
+  stroke-width: 15;
   stroke-linecap: round;
-  animation: intro-strike-halo 0.48s cubic-bezier(0.16, 1, 0.3, 1) 3.35s forwards;
+  animation: intro-strike-halo 0.42s cubic-bezier(0.16, 1, 0.3, 1) 3.25s forwards;
 }
 .intro__bolt-tip {
   fill: var(--signal);
   opacity: 0;
-  animation: intro-tip 0.2s ease-out 3.7s forwards;
+  animation: intro-tip 0.18s ease-out 3.58s forwards;
 }
 @keyframes intro-strike {
   0%   { stroke-dashoffset: 100; opacity: 1; }

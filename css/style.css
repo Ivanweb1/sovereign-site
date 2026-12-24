@@ -28,6 +28,21 @@ body {
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 
+/* Ссылка быстрого перехода к контенту (доступность) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--bg);
+  color: var(--white);
+  border: 1px solid var(--white);
+  font-size: 13px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 8px; }
+
 /* Сетка-чертёж: блоки разделены только горизонтальными линиями */
 .frame {
   max-width: 1280px;
