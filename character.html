@@ -6,13 +6,10 @@
   <!-- Название страницы — моё, бренда в материалах нет -->
   <title>Станция сверхпроводимости — вариант с характером</title>
   <meta name="robots" content="noindex">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Space Grotesk не поддерживает кириллицу, поэтому взят Manrope (моя замена).
-       Вариант с характером: заголовки — Oswald (узкий), техническая мелочь — JetBrains Mono (мой выбор) -->
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Oswald:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
-  <link rel="stylesheet" href="css/character.css?v=10">
+  <!-- Шрифты подключены локально (без обращения к зарубежным серверам Google — 152-ФЗ) -->
+  <link rel="stylesheet" href="css/fonts.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/character.css?v=11">
 </head>
 <body>
 
@@ -200,6 +197,16 @@
         <span class="field__label"><i>05</i>Комментарий</span>
         <textarea name="comment" rows="3"></textarea>
       </label>
+      <div class="field field--check">
+        <input class="check__input" type="checkbox" id="pdn-consent" name="pdn_consent" required>
+        <label class="check__box" for="pdn-consent" aria-hidden="true"></label>
+        <span class="check__text">
+          <label for="pdn-consent">Даю согласие на&nbsp;обработку персональных данных на&nbsp;условиях</label>
+          <a href="consent.html" target="_blank" rel="noopener">Согласия</a>
+          <label for="pdn-consent">в&nbsp;соответствии с</label>
+          <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки ПДн</a>.
+        </span>
+      </div>
       <button class="btn" type="submit">ИНИЦИИРОВАТЬ ПРОВОДИМОСТЬ</button>
     </form>
   </section>
@@ -250,11 +257,19 @@
         </a>
       </li>
     </ul>
+
+    <div class="legal">
+      <div class="legal__links">
+        <a href="privacy.html">Политика обработки персональных данных</a>
+        <a href="consent.html">Согласие на&nbsp;обработку ПДн</a>
+      </div>
+      <p class="legal__operator">Оператор ПДн: [ФИО / ИП / ООО, ИНН] · 152-ФЗ</p>
+    </div>
   </footer>
 
 </main>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 <script src="js/character.js?v=11"></script>
 </body>
 </html>

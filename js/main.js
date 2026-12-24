@@ -162,7 +162,8 @@ form.addEventListener('submit', (event) => {
 
   form.querySelectorAll('.field').forEach((field) => {
     const control = field.querySelector('input, textarea, select');
-    const ok = !control.required || control.value.trim() !== '';
+    if (!control) return;
+    const ok = !control.required || (control.type === 'checkbox' ? control.checked : control.value.trim() !== '');
     field.classList.toggle('is-invalid', !ok);
     if (!ok && !firstInvalid) firstInvalid = proxies.get(control) || control;
   });
@@ -172,11 +173,15 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  // TODO: подключить обработчик (Telegram-бот) после ответа заказчика
+  // TODO: подключить обработчик на сервере в РФ (152-ФЗ) после ответа заказчика
   console.info('Форма заполнена, отправка не настроена:', Object.fromEntries(new FormData(form)));
 });
 
-form.addEventListener('input', (event) => {
+const clearInvalid = (event) => {
   const field = event.target.closest('.field');
-  if (field && event.target.value.trim() !== '') field.classList.remove('is-invalid');
-});
+  if (!field) return;
+  const ok = event.target.type === 'checkbox' ? event.target.checked : event.target.value.trim() !== '';
+  if (ok) field.classList.remove('is-invalid');
+};
+form.addEventListener('input', clearInvalid);
+form.addEventListener('change', clearInvalid);

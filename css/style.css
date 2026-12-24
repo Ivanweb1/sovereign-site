@@ -521,6 +521,73 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field.is-invalid textarea,
 .field.is-invalid select { outline: 1px dashed var(--muted); outline-offset: -1px; }
 
+/* Отдельный чекбокс согласия на обработку ПДн (152-ФЗ) */
+.field--check {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-top: 6px;
+}
+.check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.check__box {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 1px solid var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  position: relative;
+}
+.check__input:checked + .check__box {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+.check__input:checked + .check__box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+.check__input:focus-visible + .check__box {
+  outline: 1px solid var(--white);
+  outline-offset: 2px;
+}
+.field--check.is-invalid .check__box {
+  border-color: var(--white);
+  outline: 1px dashed var(--white);
+  outline-offset: 2px;
+}
+.field--check.is-invalid .check__text { color: var(--text); }
+.check__text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.check__text label { cursor: pointer; }
+.check__text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+.check__text a:hover,
+.check__text a:focus-visible {
+  color: var(--white);
+  text-decoration-color: var(--white);
+}
+
 .btn {
   display: block;
   width: 100%;
@@ -611,6 +678,89 @@ ul { margin: 0; padding: 0; list-style: none; }
 .channels__link:focus-visible .channels__arrow {
   color: var(--white);
 }
+
+/* Юридическая строка подвала (152-ФЗ) */
+.legal {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 32px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+.legal__links a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+.legal__links a:hover,
+.legal__links a:focus-visible {
+  color: var(--white);
+  text-decoration-color: var(--white);
+}
+.legal__operator { font-size: 12px; color: var(--muted); }
+
+/* Юридические страницы (privacy.html, consent.html) */
+.doc-page { border-bottom: 0; max-width: 920px; }
+.doc-back { margin-bottom: 24px; font-size: 13px; }
+.doc-back a {
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.doc-back a:hover { color: var(--white); }
+.doc-title { margin-bottom: 14px; }
+.doc-meta { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+.doc-notice {
+  margin: 0 0 40px;
+  padding: 18px 20px;
+  border: 1px dashed var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.doc-notice code { font-size: 13px; color: var(--white); }
+.doc-sec {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+}
+.doc-sec h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.doc-sec p,
+.doc-sec li { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.doc-sec strong { color: var(--text); font-weight: 600; }
+.doc-sec ul { display: grid; gap: 10px; }
+.doc-sec li { position: relative; padding-left: 20px; }
+.doc-sec li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 10px;
+  border-top: 1px solid var(--muted);
+}
+.doc-sec a { color: var(--text); text-underline-offset: 3px; }
 
 /* Адаптив */
 @media (max-width: 960px) {
