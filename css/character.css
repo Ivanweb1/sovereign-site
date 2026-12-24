@@ -75,7 +75,8 @@ body::before {
 .h2 { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 1000px; }
 
 .overline, .block__index, .h3, .code, .gate__status, .btn,
-.field__label i, .status, .mega__note, .outcomes__num {
+.field__label i, .status, .mega__note, .outcomes__num,
+.channels__num, .channels__platform, .channels__handle {
   font-family: var(--mono);
 }
 .h3 { font-size: 13px; letter-spacing: 0.06em; font-weight: 700; }
@@ -125,17 +126,6 @@ body::before {
   color: #fff;
   background: #0E2360;
   box-shadow: 0 0 0 1px var(--signal), 0 0 32px rgba(64, 170, 255, 0.65), inset 0 0 26px rgba(64, 170, 255, 0.25);
-}
-.btn.is-target { box-shadow: 0 0 0 1px var(--signal), 0 0 32px rgba(64, 170, 255, 0.6), inset 0 0 26px rgba(64, 170, 255, 0.22); }
-
-/* 3. Сквозной импульс — холст поверх страницы, клики не перехватывает */
-.thread {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 5;
 }
 
 /* 4. Живые схемы — запускаются, когда ячейка появляется на экране */
@@ -214,4 +204,24 @@ body::before {
 .outcomes__text {
   color: var(--white);
   text-shadow: 0 0 22px rgba(64, 170, 255, 0.22);
+}
+
+/* 6. Каналы связи — сигнальный акцент при наведении */
+.channels__num {
+  color: var(--signal);
+  text-shadow: 0 0 12px var(--signal-glow);
+}
+.channels__platform {
+  font-size: 14px;
+  text-shadow: 0 0 12px rgba(166, 228, 255, 0.35);
+}
+.channels__link:hover,
+.channels__link:focus-visible {
+  background: rgba(166, 200, 255, 0.05);
+  border-left-color: var(--signal);
+}
+.channels__link:hover .channels__arrow,
+.channels__link:focus-visible .channels__arrow {
+  color: var(--signal);
+  text-shadow: 0 0 12px var(--signal-glow);
 }
