@@ -221,3 +221,153 @@ body { background: var(--bg); }
 .check__input:checked + .check__box::after { border-color: var(--signal); }
 .doc-sec h2 { color: var(--signal); }
 .doc-notice { border-color: var(--signal); background: rgba(64, 170, 255, 0.07); }
+
+/* Интро-экран (~1.9 сек): матовый тёмно-синий, проявление кристалла + пробивающая молния */
+body.has-intro { overflow: hidden; }
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: intro-failsafe 0.45s ease 2.4s forwards;
+}
+.intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+@keyframes intro-failsafe {
+  to { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+.intro__stage {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+.intro__svg {
+  width: min(64vw, 270px);
+  height: auto;
+  overflow: visible;
+}
+.intro__svg * { vector-effect: non-scaling-stroke; }
+
+/* 1. Сетка и круг проявляются мягко */
+.intro__grid line,
+.intro__grid circle {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0;
+  animation: intro-fade 0.55s ease 0.05s forwards;
+}
+@keyframes intro-fade { to { opacity: 1; } }
+
+/* 2. Рёбра кристалла прочерчиваются */
+.intro__crystal .edge {
+  stroke: var(--text);
+  stroke-width: 1.1;
+  stroke-linejoin: miter;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    intro-draw 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards,
+    intro-charge 0.45s ease-out 0.88s forwards;
+}
+.intro__crystal .back {
+  stroke: var(--muted);
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-charge {
+  0%   { stroke: var(--text); }
+  35%  { stroke: var(--signal); }
+  100% { stroke: var(--white); }
+}
+
+/* 3. Молния-вектор пронзает кристалл насквозь */
+.intro__bolt-core,
+.intro__bolt-halo {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+.intro__bolt-core {
+  stroke: var(--white);
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  animation: intro-strike 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+.intro__bolt-halo {
+  stroke: #4AAEFF;
+  stroke-width: 11;
+  stroke-linecap: round;
+  animation: intro-strike-halo 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+.intro__bolt-tip {
+  fill: var(--signal);
+  opacity: 0;
+  animation: intro-tip 0.16s ease-out 1.0s forwards;
+}
+@keyframes intro-strike {
+  0%   { stroke-dashoffset: 100; opacity: 1; }
+  75%  { stroke-dashoffset: 0; opacity: 1; stroke: var(--white); }
+  100% { stroke-dashoffset: 0; opacity: 1; stroke: var(--signal); }
+}
+@keyframes intro-strike-halo {
+  0%   { stroke-dashoffset: 100; opacity: 0.55; }
+  65%  { stroke-dashoffset: 0; opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0.32; }
+}
+@keyframes intro-tip {
+  to { opacity: 1; }
+}
+
+/* Вспышка и расходящееся кольцо в точке пробоя */
+.intro__spark {
+  fill: var(--white);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-spark 0.5s ease-out 0.86s forwards;
+}
+@keyframes intro-spark {
+  0%   { opacity: 0; transform: scale(0.4); }
+  25%  { opacity: 1; transform: scale(2.4); }
+  100% { opacity: 0; transform: scale(0.8); }
+}
+.intro__ring {
+  stroke: var(--signal);
+  stroke-width: 1.2;
+  fill: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-ring 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.86s forwards;
+}
+@keyframes intro-ring {
+  0%   { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(17); }
+}
+
+.intro__caption {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0;
+  animation: intro-fade 0.5s ease 0.25s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-intro { overflow: auto; }
+  .intro { display: none; }
+}

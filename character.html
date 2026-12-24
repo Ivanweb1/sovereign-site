@@ -7,9 +7,56 @@
   <!-- Шрифты подключены локально (без обращения к зарубежным серверам Google — 152-ФЗ) -->
   <link rel="stylesheet" href="css/fonts.css?v=1">
   <link rel="stylesheet" href="css/style.css?v=12">
-  <link rel="stylesheet" href="css/character.css?v=12">
+  <link rel="stylesheet" href="css/character.css?v=13">
 </head>
-<body>
+<body class="has-intro">
+
+<!-- Интро-экран (~1.9 сек): проявление кристалла и пробивающий световой вектор-молния -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage">
+    <svg class="intro__svg" viewBox="0 0 400 580" fill="none" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="intro-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.2" result="b1"/>
+          <feGaussianBlur stdDeviation="10" result="b2"/>
+          <feMerge>
+            <feMergeNode in="b2"/><feMergeNode in="b2"/>
+            <feMergeNode in="b1"/><feMergeNode in="b1"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="intro-flash" x="-150%" y="-150%" width="400%" height="400%">
+          <feGaussianBlur stdDeviation="8" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="intro__grid">
+        <line x1="200" y1="20" x2="200" y2="560"/>
+        <line x1="0" y1="290" x2="400" y2="290"/>
+        <circle cx="200" cy="290" r="180"/>
+      </g>
+      <g class="intro__crystal">
+        <polygon class="edge" points="200,70 335,270 200,510 65,270" pathLength="100"/>
+        <polyline class="edge" points="65,270 165,315 335,270" pathLength="100"/>
+        <line class="edge" x1="165" y1="315" x2="200" y2="70" pathLength="100"/>
+        <line class="edge" x1="165" y1="315" x2="200" y2="510" pathLength="100"/>
+        <polyline class="edge back" points="65,270 245,235 335,270" pathLength="100"/>
+        <line class="edge back" x1="245" y1="235" x2="200" y2="70" pathLength="100"/>
+        <line class="edge back" x1="245" y1="235" x2="200" y2="510" pathLength="100"/>
+      </g>
+      <!-- Ударная волна и вспышка в точке пробоя -->
+      <circle class="intro__ring" cx="200" cy="290" r="10"/>
+      <circle class="intro__spark" cx="200" cy="290" r="5" filter="url(#intro-flash)"/>
+      <!-- Молния-вектор пронзает кристалл насквозь -->
+      <g class="intro__bolt" filter="url(#intro-glow)">
+        <line class="intro__bolt-halo" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
+        <line class="intro__bolt-core" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
+        <polygon class="intro__bolt-tip" points="392,2 382.6,31.7 366.6,21.1"/>
+      </g>
+    </svg>
+    <p class="intro__caption">СТАНЦИЯ СВЕРХПРОВОДИМОСТИ // ЭТАЛОННАЯ ЧАСТОТА</p>
+  </div>
+</div>
 
 <main class="frame">
 
@@ -268,6 +315,6 @@
 </main>
 
 <script src="js/main.js?v=8"></script>
-<script src="js/character.js?v=11"></script>
+<script src="js/character.js?v=12"></script>
 </body>
 </html>

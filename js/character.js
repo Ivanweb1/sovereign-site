@@ -1,5 +1,26 @@
-// Вариант «с характером»: огромные слова подгоняются ровно под ширину блока.
+// Вариант «с характером»: интро-экран (кристалл + пробой молнией) и подгонка крупных заголовков.
 (function () {
+  /* 1. Интро-экран (~1.9 сек): пропуск по клику, автоматическое раскрытие сайта */
+  const intro = document.getElementById("intro");
+  if (intro) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finish = () => {
+      if (intro.dataset.done) return;
+      intro.dataset.done = "1";
+      intro.classList.add("is-leaving");
+      document.body.classList.remove("has-intro");
+      setTimeout(() => intro.remove(), 480);
+    };
+    if (reduced) {
+      document.body.classList.remove("has-intro");
+      intro.remove();
+    } else {
+      intro.addEventListener("click", finish, { once: true });
+      setTimeout(finish, 1600);
+    }
+  }
+
+  /* 2. Огромные слова подгоняются ровно под ширину блока */
   const words = [...document.querySelectorAll(".mega__word")];
   function fitWords() {
     words.forEach((w) => {
