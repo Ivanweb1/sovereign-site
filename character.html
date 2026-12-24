@@ -29,7 +29,7 @@
   <link rel="preload" href="fonts/jetbrains-mono-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=1">
   <link rel="stylesheet" href="css/style.css?v=16">
-  <link rel="stylesheet" href="css/character.css?v=19">
+  <link rel="stylesheet" href="css/character.css?v=20">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,10 +56,12 @@
   <div class="intro__stage">
     <svg class="intro__svg" viewBox="0 0 400 580" fill="none" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <filter id="intro-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2.2" result="b1"/>
-          <feGaussianBlur stdDeviation="10" result="b2"/>
+        <filter id="intro-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.5" result="b1"/>
+          <feGaussianBlur stdDeviation="9" result="b2"/>
+          <feGaussianBlur stdDeviation="18" result="b3"/>
           <feMerge>
+            <feMergeNode in="b3"/><feMergeNode in="b3"/>
             <feMergeNode in="b2"/><feMergeNode in="b2"/>
             <feMergeNode in="b1"/><feMergeNode in="b1"/>
             <feMergeNode in="SourceGraphic"/>
@@ -83,7 +85,7 @@
       </g>
       <!-- 2. Единая цельная молния без потери цвета и без точек — сквозная проводимость -->
       <g class="intro__bolt" filter="url(#intro-glow)">
-        <line class="intro__bolt-halo" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
+        <line class="intro__bolt-halo" x1="12" y1="572" x2="373" y2="30.5" pathLength="100"/>
         <line class="intro__bolt-core" x1="12" y1="572" x2="380" y2="20" pathLength="100"/>
         <polygon class="intro__bolt-tip" points="392,2 382.6,31.7 366.6,21.1"/>
       </g>
@@ -124,10 +126,16 @@
           <defs>
             <!-- Свечение SVG-фильтром: CSS drop-shadow на SVG не работает в Safari (iPhone) -->
             <!-- Стрела — световой разрез: ядро + широкое свечение (единый цвет без затухания) -->
-            <filter id="glow-vector" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="2" result="b1"/>
+            <filter id="glow-vector" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.5" result="b1"/>
               <feGaussianBlur stdDeviation="9" result="b2"/>
-              <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <feGaussianBlur stdDeviation="18" result="b3"/>
+              <feMerge>
+                <feMergeNode in="b3"/><feMergeNode in="b3"/>
+                <feMergeNode in="b2"/><feMergeNode in="b2"/>
+                <feMergeNode in="b1"/><feMergeNode in="b1"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
             </filter>
           </defs>
           <g class="art-grid">
@@ -148,7 +156,7 @@
           </g>
           <!-- 2. Единая сквозная стрела без потери яркости и без точек -->
           <g class="art-vector" filter="url(#glow-vector)">
-            <line class="halo" x1="12" y1="572" x2="380" y2="20"/>
+            <line class="halo" x1="12" y1="572" x2="373" y2="30.5"/>
             <line x1="12" y1="572" x2="380" y2="20"/>
             <polygon points="392,2 382.6,31.7 366.6,21.1"/>
           </g>
