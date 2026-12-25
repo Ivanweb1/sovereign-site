@@ -229,44 +229,79 @@ body { background: var(--bg); }
 .doc-sec h2 { color: var(--signal); }
 .doc-notice { border-color: var(--signal); background: rgba(64, 170, 255, 0.07); }
 
-/* Интро-экран: 2с тишины → спокойный монолит и молния → заземление → степенный, весомый выход «Вашего профицитного бизнеса» без суеты и отскоков */
+/* Интро-экран + чёткая фиксация первого экрана (как в MIRRA):
+   кристалл не исчезает в темноту, а плавно встаёт на своё место в hero,
+   пока строки заголовка и блоки чётко встают по маске (power4.out, без суеты и отскоков) */
+.title-line { display: block; }
+.title-line__in { display: block; }
+
 body.has-intro { overflow: hidden; }
-body.has-intro .frame {
+/* Пока интро-кристалл в центре или перелетает на своё место — дубль в hero скрыт */
+body.has-intro #declaration .hero__art,
+body.is-docking #declaration .hero__art { opacity: 0; }
+/* Текстовые блоки hero скрыты до начала чёткого выхода */
+body.has-intro #declaration .block__index,
+body.has-intro #declaration .overline,
+body.has-intro #declaration .hero__sub,
+body.has-intro #declaration .manifest,
+body.has-intro #declaration .status,
+body.has-intro #declaration .title-line__in {
   opacity: 0;
-  animation: frame-failsafe 1.5s ease 10.6s forwards;
+  animation: hero-failsafe 0.8s ease 10.6s forwards;
 }
-body.is-arriving #declaration .h1 {
-  transform-origin: left center;
-  animation: stately-enter 1.6s cubic-bezier(0.25, 0.1, 0.25, 1) 0s both;
+body.has-intro #declaration .title-line,
+body.is-arriving #declaration .title-line {
+  overflow: hidden;
+  padding: 0.04em 0 0.08em;
+  margin: -0.04em 0 -0.08em;
 }
-body.is-arriving #declaration .block__index,
-body.is-arriving #declaration .overline,
+body.has-intro #declaration .title-line__in {
+  transform: translateY(112%);
+}
+
+/* Чёткая пошаговая фиксация первого экрана (аналог GSAP power4.out / power3.out из MIRRA) */
+body.is-arriving #declaration .block__index {
+  animation: mirra-drop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+body.is-arriving #declaration .overline {
+  animation: mirra-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+body.is-arriving #declaration .title-line:nth-child(1) .title-line__in {
+  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+body.is-arriving #declaration .title-line:nth-child(2) .title-line__in {
+  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+body.is-arriving #declaration .title-line:nth-child(3) .title-line__in {
+  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
 body.is-arriving #declaration .hero__sub {
-  transform-origin: left center;
-  animation: stately-enter 1.35s cubic-bezier(0.25, 0.1, 0.25, 1) 0.55s both;
+  animation: mirra-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
 }
-body.is-arriving #declaration .manifest,
-body.is-arriving #declaration .hero__art,
+body.is-arriving #declaration .manifest {
+  animation: mirra-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both;
+}
 body.is-arriving #declaration .status {
-  transform-origin: center center;
-  animation: stately-enter 1.45s cubic-bezier(0.25, 0.1, 0.25, 1) 1.05s both;
+  animation: mirra-rise 0.80s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
 }
-body.is-fast-leave .frame {
-  animation: stately-enter 0.5s ease both;
+
+@keyframes mirra-drop {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes stately-enter {
-  0% {
-    opacity: 0;
-    transform: scale(0.975);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes mirra-line {
+  from { opacity: 0; transform: translateY(112%); }
+  20%  { opacity: 1; }
+  to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes frame-failsafe {
-  to { opacity: 1; }
+@keyframes mirra-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes hero-failsafe {
+  to { opacity: 1; transform: none; }
+}
+
 .intro {
   position: fixed;
   inset: 0;
@@ -275,15 +310,39 @@ body.is-fast-leave .frame {
   place-items: center;
   background: var(--bg);
   cursor: pointer;
-  transition: opacity 1.05s cubic-bezier(0.25, 0.1, 0.25, 1);
-  animation: intro-failsafe 1.05s ease 9.8s forwards;
+  transition: background-color 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: intro-failsafe 0.8s ease 10.4s forwards;
+}
+.intro.is-docking {
+  background-color: transparent;
+  pointer-events: none;
+}
+.intro.is-docking .intro__caption {
+  opacity: 0 !important;
+  transition: opacity 0.35s ease;
 }
 .intro.is-leaving {
   opacity: 0;
+  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 .intro.is-fast-leave {
   transition-duration: 0.3s;
+}
+.intro__svg {
+  /* Монолитная фигура на весь экран (просьба заказчицы: «как монолит, как кирпич встать и постоять») */
+  width: min(92vw, 56vh, 520px);
+  max-height: 78vh;
+  height: auto;
+  overflow: visible;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.intro.is-docking .intro__svg {
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+.intro.is-fast-leave .intro__svg {
+  transition-duration: 0.45s;
 }
 @keyframes intro-failsafe {
   to { opacity: 0; pointer-events: none; visibility: hidden; }
@@ -296,13 +355,6 @@ body.is-fast-leave .frame {
   width: 100%;
   height: 100%;
   padding: clamp(16px, 3vw, 32px);
-}
-.intro__svg {
-  /* Монолитная фигура на весь экран (просьба заказчицы: «как монолит, как кирпич встать и постоять») */
-  width: min(92vw, 56vh, 520px);
-  max-height: 78vh;
-  height: auto;
-  overflow: visible;
 }
 
 /* 1. После 2 сек тишины мягко и плотно проявляется сетка и круг */
@@ -429,7 +481,6 @@ body.is-fast-leave .frame {
 
 @media (prefers-reduced-motion: reduce) {
   body.has-intro { overflow: auto; }
-  body.has-intro .frame { opacity: 1; transform: none; animation: none; }
-  .frame { transition: none; }
+  body.has-intro #declaration * { opacity: 1 !important; transform: none !important; animation: none !important; }
   .intro { display: none; }
 }
