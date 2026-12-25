@@ -1,29 +1,30 @@
 // Вариант «с характером»: интро-экран (кристалл + пробой молнией) и подгонка крупных заголовков.
 (function () {
-  /* 1. Интро-экран: 2с тишины → ~4с плотное проявление кристалла и молнии → 2с заземление → 3с плотное проявление сайта */
+  /* 1. Интро-экран: 2с тишины → плотное проявление кристалла и молнии → заземление → сайт плотно встаёт на фундамент */
   const intro = document.getElementById("intro");
   if (intro) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finish = (fast) => {
       if (intro.dataset.done) return;
       intro.dataset.done = "1";
-      if (fast) {
-        intro.classList.add("is-fast-leave");
-        document.body.classList.add("is-fast-leave");
-      }
+      if (fast) intro.classList.add("is-fast-leave");
       intro.classList.add("is-leaving");
-      document.body.classList.remove("has-intro");
+      // Короткий выдох темноты, затем сайт плотно опускается и фиксируется на месте
+      setTimeout(() => {
+        document.body.classList.remove("has-intro");
+        document.body.classList.add(fast ? "is-fast-leave" : "is-landing");
+      }, fast ? 80 : 420);
       setTimeout(() => {
         intro.remove();
-        document.body.classList.remove("is-fast-leave");
-      }, fast ? 550 : 2700);
+        document.body.classList.remove("is-landing", "is-fast-leave");
+      }, fast ? 700 : 1750);
     };
     if (reduced) {
       document.body.classList.remove("has-intro");
       intro.remove();
     } else {
       intro.addEventListener("click", () => finish(true), { once: true });
-      setTimeout(() => finish(false), 8200);
+      setTimeout(() => finish(false), 8100);
     }
   }
 
