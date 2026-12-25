@@ -229,79 +229,21 @@ body { background: var(--bg); }
 .doc-sec h2 { color: var(--signal); }
 .doc-notice { border-color: var(--signal); background: rgba(64, 170, 255, 0.07); }
 
-/* Интро-экран + чёткая фиксация первого экрана (как в MIRRA):
-   кристалл не исчезает в темноту, а плавно встаёт на своё место в hero,
-   пока строки заголовка и блоки чётко встают по маске (power4.out, без суеты и отскоков) */
-.title-line { display: block; }
-.title-line__in { display: block; }
-
+/* Интро-экран: 2с тишины → спокойный монолит и молния → 3с выдержка → целиком и плотно встаёт весь первый экран */
 body.has-intro { overflow: hidden; }
-/* Пока интро-кристалл в центре или перелетает на своё место — дубль в hero скрыт */
-body.has-intro #declaration .hero__art,
-body.is-docking #declaration .hero__art { opacity: 0; }
-/* Текстовые блоки hero скрыты до начала чёткого выхода */
-body.has-intro #declaration .block__index,
-body.has-intro #declaration .overline,
-body.has-intro #declaration .hero__sub,
-body.has-intro #declaration .manifest,
-body.has-intro #declaration .status,
-body.has-intro #declaration .title-line__in {
+.frame {
+  transition: opacity 2.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+body.has-intro .frame {
   opacity: 0;
-  animation: hero-failsafe 0.8s ease 10.6s forwards;
+  animation: frame-failsafe 2.6s ease 13s forwards;
 }
-body.has-intro #declaration .title-line,
-body.is-arriving #declaration .title-line {
-  overflow: hidden;
-  padding: 0.04em 0 0.08em;
-  margin: -0.04em 0 -0.08em;
+body.is-fast-leave .frame {
+  transition-duration: 0.5s;
 }
-body.has-intro #declaration .title-line__in {
-  transform: translateY(112%);
+@keyframes frame-failsafe {
+  to { opacity: 1; }
 }
-
-/* Чёткая пошаговая фиксация первого экрана (аналог GSAP power4.out / power3.out из MIRRA) */
-body.is-arriving #declaration .block__index {
-  animation: mirra-drop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
-}
-body.is-arriving #declaration .overline {
-  animation: mirra-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
-}
-body.is-arriving #declaration .title-line:nth-child(1) .title-line__in {
-  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
-}
-body.is-arriving #declaration .title-line:nth-child(2) .title-line__in {
-  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
-}
-body.is-arriving #declaration .title-line:nth-child(3) .title-line__in {
-  animation: mirra-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
-}
-body.is-arriving #declaration .hero__sub {
-  animation: mirra-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
-}
-body.is-arriving #declaration .manifest {
-  animation: mirra-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both;
-}
-body.is-arriving #declaration .status {
-  animation: mirra-rise 0.80s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
-}
-
-@keyframes mirra-drop {
-  from { opacity: 0; transform: translateY(-16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes mirra-line {
-  from { opacity: 0; transform: translateY(112%); }
-  20%  { opacity: 1; }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes mirra-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes hero-failsafe {
-  to { opacity: 1; transform: none; }
-}
-
 .intro {
   position: fixed;
   inset: 0;
@@ -310,38 +252,14 @@ body.is-arriving #declaration .status {
   place-items: center;
   background: var(--bg);
   cursor: pointer;
-  transition: background-color 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: intro-failsafe 0.8s ease 10.4s forwards;
-}
-.intro.is-docking {
-  background-color: transparent;
-  pointer-events: none;
-}
-.intro.is-docking .intro__caption {
-  opacity: 0 !important;
-  transition: opacity 0.35s ease;
+  transition: opacity 2.6s cubic-bezier(0.33, 0, 0.2, 1);
+  animation: intro-failsafe 2.6s ease 12.6s forwards;
 }
 .intro.is-leaving {
   opacity: 0;
-  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 .intro.is-fast-leave {
-  transition-duration: 0.3s;
-}
-.intro__svg {
-  /* Монолитная фигура на весь экран (просьба заказчицы: «как монолит, как кирпич встать и постоять») */
-  width: min(92vw, 56vh, 520px);
-  max-height: 78vh;
-  height: auto;
-  overflow: visible;
-  transform-origin: center center;
-  will-change: transform, opacity;
-}
-.intro.is-docking .intro__svg {
-  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
-}
-.intro.is-fast-leave .intro__svg {
   transition-duration: 0.45s;
 }
 @keyframes intro-failsafe {
@@ -355,6 +273,13 @@ body.is-arriving #declaration .status {
   width: 100%;
   height: 100%;
   padding: clamp(16px, 3vw, 32px);
+}
+.intro__svg {
+  /* Монолитная фигура на весь экран */
+  width: min(92vw, 56vh, 520px);
+  max-height: 78vh;
+  height: auto;
+  overflow: visible;
 }
 
 /* 1. После 2 сек тишины мягко и плотно проявляется сетка и круг */
@@ -481,6 +406,7 @@ body.is-arriving #declaration .status {
 
 @media (prefers-reduced-motion: reduce) {
   body.has-intro { overflow: auto; }
-  body.has-intro #declaration * { opacity: 1 !important; transform: none !important; animation: none !important; }
+  body.has-intro .frame { opacity: 1; animation: none; }
+  .frame { transition: none; }
   .intro { display: none; }
 }
