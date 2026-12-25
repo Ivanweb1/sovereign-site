@@ -229,8 +229,22 @@ body { background: var(--bg); }
 .doc-sec h2 { color: var(--signal); }
 .doc-notice { border-color: var(--signal); background: rgba(64, 170, 255, 0.07); }
 
-/* Интро-экран (~5.6 сек): 2 сек тишины → на 3–4 сек кристалл и молния → на 5–6 сек открывается сайт */
+/* Интро-экран: 2 сек тишины → 3+ сек плотное проявление монолита и молнии → заземление → 3 сек плотное проявление сайта */
 body.has-intro { overflow: hidden; }
+.frame {
+  transition: opacity 3s cubic-bezier(0.25, 0.1, 0.25, 1), transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+body.has-intro .frame {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: frame-failsafe 2.6s ease 12s forwards;
+}
+body.is-fast-leave .frame {
+  transition-duration: 0.55s;
+}
+@keyframes frame-failsafe {
+  to { opacity: 1; transform: none; }
+}
 .intro {
   position: fixed;
   inset: 0;
@@ -239,13 +253,16 @@ body.has-intro { overflow: hidden; }
   place-items: center;
   background: var(--bg);
   cursor: pointer;
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: intro-failsafe 0.75s ease 8.5s forwards;
+  transition: opacity 2.6s cubic-bezier(0.33, 0, 0.2, 1), transform 2.6s cubic-bezier(0.33, 0, 0.2, 1);
+  animation: intro-failsafe 2.6s ease 11.6s forwards;
 }
 .intro.is-leaving {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.015);
   pointer-events: none;
+}
+.intro.is-fast-leave {
+  transition-duration: 0.5s;
 }
 @keyframes intro-failsafe {
   to { opacity: 0; pointer-events: none; visibility: hidden; }
@@ -267,42 +284,51 @@ body.has-intro { overflow: hidden; }
   overflow: visible;
 }
 
-/* 1. После 2 сек тишины мягко проявляется сетка и круг */
+/* 1. После 2 сек тишины мягко и плотно проявляется сетка и круг */
 .intro__grid line,
 .intro__grid circle {
   stroke: var(--line);
   stroke-width: 1;
   opacity: 0;
-  animation: intro-fade 0.8s ease 2.0s forwards;
+  animation: intro-fade 2.0s ease 2.0s forwards;
 }
 @keyframes intro-fade { to { opacity: 1; } }
 
-/* 2. На 3-й секунде тяжело и монументально прочерчиваются грани кристалла */
+/* 2. Плотное, неторопливое проявление граней кристалла (~3.2 сек, без суеты) */
 .intro__crystal .edge {
   stroke: var(--text);
   stroke-width: 1.5;
   stroke-linejoin: miter;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
+  opacity: 0;
   animation:
-    intro-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) 2.1s forwards,
-    intro-charge 0.6s ease-out 3.45s forwards;
+    intro-draw 3.2s cubic-bezier(0.35, 0.05, 0.25, 1) 2.0s forwards,
+    intro-charge 1.2s ease-out 5.3s forwards;
 }
 .intro__crystal .back {
   stroke: var(--muted);
   stroke-width: 1.1;
-  opacity: 0.65;
+  animation:
+    intro-draw-back 3.2s cubic-bezier(0.35, 0.05, 0.25, 1) 2.0s forwards;
 }
 @keyframes intro-draw {
-  to { stroke-dashoffset: 0; }
+  0%   { stroke-dashoffset: 100; opacity: 0; }
+  22%  { opacity: 0.92; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes intro-draw-back {
+  0%   { stroke-dashoffset: 100; opacity: 0; }
+  25%  { opacity: 0.55; }
+  100% { stroke-dashoffset: 0; opacity: 0.65; }
 }
 @keyframes intro-charge {
   0%   { stroke: var(--text); }
-  35%  { stroke: var(--signal); }
+  45%  { stroke: var(--signal); }
   100% { stroke: var(--white); }
 }
 
-/* 3. На 4-й секунде молния-вектор мощно пронзает монолит насквозь, затем фигура стоит и заземляется */
+/* 3. Мощный, уверенный проход молнии-вектора сквозь монолит (1.2 сек) */
 .intro__bolt-core,
 .intro__bolt-halo {
   stroke-dasharray: 100;
@@ -313,45 +339,47 @@ body.has-intro { overflow: hidden; }
   stroke: #E8FAFF;
   stroke-width: 3.4;
   stroke-linecap: square;
-  animation: intro-strike 0.42s cubic-bezier(0.16, 1, 0.3, 1) 3.25s forwards;
+  animation: intro-strike 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) 4.9s forwards;
 }
 .intro__bolt-halo {
   stroke: #0084FF;
   stroke-width: 14;
   stroke-linecap: round;
-  animation: intro-strike-halo 0.42s cubic-bezier(0.16, 1, 0.3, 1) 3.25s forwards;
+  animation: intro-strike-halo 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) 4.9s forwards;
 }
 .intro__bolt-tip {
   fill: #C2EEFF;
   opacity: 0;
-  animation: intro-tip 0.18s ease-out 3.58s forwards;
+  animation: intro-tip 0.35s ease-out 5.95s forwards;
 }
 @keyframes intro-strike {
-  0%   { stroke-dashoffset: 100; opacity: 1; stroke: #FFFFFF; }
+  0%   { stroke-dashoffset: 100; opacity: 0; stroke: #FFFFFF; }
+  15%  { opacity: 1; }
   75%  { stroke-dashoffset: 0; opacity: 1; stroke: #FFFFFF; }
   100% { stroke-dashoffset: 0; opacity: 1; stroke: #DCF6FF; }
 }
 @keyframes intro-strike-halo {
-  0%   { stroke-dashoffset: 100; opacity: 0.85; }
-  65%  { stroke-dashoffset: 0; opacity: 0.95; }
+  0%   { stroke-dashoffset: 100; opacity: 0; }
+  18%  { opacity: 0.85; }
+  70%  { stroke-dashoffset: 0; opacity: 0.95; }
   100% { stroke-dashoffset: 0; opacity: 0.82; }
 }
 @keyframes intro-tip {
   to { opacity: 1; }
 }
 
-/* Вспышка и расходящееся кольцо в точке пробоя */
+/* Спокойная вспышка и медленная волна в центре пробоя */
 .intro__spark {
   fill: var(--white);
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: intro-spark 0.65s ease-out 3.55s forwards;
+  animation: intro-spark 1.2s ease-out 5.45s forwards;
 }
 @keyframes intro-spark {
   0%   { opacity: 0; transform: scale(0.4); }
-  25%  { opacity: 1; transform: scale(2.4); }
-  100% { opacity: 0; transform: scale(0.8); }
+  30%  { opacity: 0.95; transform: scale(2.2); }
+  100% { opacity: 0; transform: scale(0.9); }
 }
 .intro__ring {
   stroke: var(--signal);
@@ -360,10 +388,10 @@ body.has-intro { overflow: hidden; }
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: intro-ring 0.85s cubic-bezier(0.16, 1, 0.3, 1) 3.55s forwards;
+  animation: intro-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 5.45s forwards;
 }
 @keyframes intro-ring {
-  0%   { opacity: 0.85; transform: scale(1); }
+  0%   { opacity: 0.75; transform: scale(1); }
   100% { opacity: 0; transform: scale(17); }
 }
 
@@ -375,10 +403,12 @@ body.has-intro { overflow: hidden; }
   color: var(--muted);
   text-align: center;
   opacity: 0;
-  animation: intro-fade 0.8s ease 2.2s forwards;
+  animation: intro-fade 2.0s ease 2.6s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body.has-intro { overflow: auto; }
+  body.has-intro .frame { opacity: 1; transform: none; animation: none; }
+  .frame { transition: none; }
   .intro { display: none; }
 }

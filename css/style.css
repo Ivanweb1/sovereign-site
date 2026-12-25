@@ -330,6 +330,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .spec__prices li:first-child { padding-top: 0; }
 .spec__prices li:last-child { border-bottom: 0; padding-bottom: 0; }
+.spec__prices li:has(+ .spec__note) { border-bottom: 0; padding-bottom: 6px; }
+.spec__prices .spec__note {
+  display: block;
+  padding: 0;
+  border-bottom: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
 .spec__prices b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Станция — отдельный продукт: название и строка с ценой тем же шрифтом, что и остальные тарифы */
